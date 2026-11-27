@@ -10,7 +10,7 @@ interface IShortLinkRepository
 
     public function deleteById(int $id): void;
 
-    public function put(ShortLink $shortlink): ShortLink;
+    public function put(ShortLink $shortlink): ?ShortLink;
 
     public function getById(int $id): ?ShortLink;
 }
