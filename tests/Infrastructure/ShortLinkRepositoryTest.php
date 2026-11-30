@@ -51,4 +51,33 @@ class ShortLinkRepositoryTest extends TestCase
 
         $this->assertEquals('abc123', $result->getCode());
     }
+
+    public function testShouldDeleteShortLinkByCode(): void
+    {
+        // Arrange
+
+        $pdo = $this->createMock(PDO::class);
+
+        $statement = $this->createMock(PDOStatement::class);
+
+        $pdo->expects($this->once())
+            ->method('prepare')
+            ->willReturn($statement);
+
+        $statement->expects($this->once())
+            ->method('execute')
+            ->with([
+                ':code' => 'abc123'
+            ]);
+
+        $repository = new ShortLinkRepository($pdo);
+
+        // Act
+
+        $repository->deleteByCode('abc123');
+
+        // Assert
+
+        $this->assertTrue(true);
+    }
 }

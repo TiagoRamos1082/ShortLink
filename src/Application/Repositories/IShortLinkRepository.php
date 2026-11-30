@@ -8,11 +8,11 @@ interface IShortLinkRepository
 {
     public function save(ShortLink $shortlink): ShortLink;
 
-    public function deleteById(int $id): void;
+    public function deleteByCode(string $code): void;
 
     public function put(ShortLink $shortlink): ?ShortLink;
 
-    public function getById(int $id): ?ShortLink;
+    public function getByCode(string $code): ?ShortLink;
 }
 
 ?>

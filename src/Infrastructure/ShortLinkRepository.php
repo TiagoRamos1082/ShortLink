@@ -39,13 +39,22 @@ class ShortLinkRepository
         return $shortlink;
     }   
 
-    public function deleteById(int $id): void
-    {}
+    public function deleteByCode(string $code): void
+    {
+        $sql = '
+            DELETE FROM short_links WHERE code = :code
+        ';
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->execute([
+            ':code' => $code
+        ]);
+    }
 
     public function put(ShortLink $shortlink): ?ShortLink
     {}
 
-    public function getById(int $id): ?ShortLink
+    public function getByCode(string $code): ?ShortLink
     {}
     
 }
