@@ -2,52 +2,39 @@
 
 ## Sobre o projeto
 
-O **ShortLink** é um projeto desenvolvido com o objetivo de encurtar URLs extensas, tornando os links mais compactos, organizados e fáceis de compartilhar.
+O ShortLink encurta URLs para facilitar o compartilhamento. O projeto está em desenvolvimento e também serve para praticar arquitetura em camadas, persistência e testes automatizados.
 
-A ideia surgiu durante uma conversa em meu grupo de jovens, quando percebi que os links compartilhados pelo WhatsApp ficavam muito extensos, dificultando a organização e a apresentação das mensagens.
-
-A partir dessa necessidade, surgiu a proposta de desenvolver um sistema simples de encurtamento de links.
+A ideia surgiu quando links compartilhados em mensagens ficaram longos e difíceis de organizar. O objetivo é oferecer uma forma simples de encurtá-los e facilitar o compartilhamento.
 
 ## Funcionalidades
 
-- Criar links curtos.
+Em desenvolvimento:
 
-- Consultar links curtos pelo código.
+- Criar um link curto a partir de uma URL.
+- Consultar um link pelo código curto.
+- Excluir um link pelo código curto.
 
-- Listar links curtos criados.
+Planejadas:
 
-- Excluir links curtos.
-
-- Implementar cadastro e gerenciamento de usuários.
-
-- Limitar a criação de links por usuário.
+- Listar links cadastrados.
+- Editar a URL de destino sem alterar o código curto.
+- Disponibilizar os casos de uso por rotas HTTP e redirecionar acessos ao link curto.
+- Cadastrar usuários e futuramente limitar a criação a cinco links por usuário.
 
 ## Arquitetura
 
-O projeto será organizado em camadas, buscando manter uma separação clara de responsabilidades e facilitar a manutenção e a evolução do sistema.
-
-```
-src/
-├── Domain/
-├── Infrastructure/
-│   ├── Database/
-│   └── Repositories/
-├── Application/
-│   ├── UserCases/
-│   └── Repositories/
-└── Http/
-    ├── Controllers/
-    └── Routes/
-```
+O código é separado em `Domain`, `Application`, `Infrastructure` e `Http`. Veja [docs/Arquitetura.md](docs/Arquitetura.md) para os diretórios e responsabilidades. As regras e contratos estão descritos em `docs/`.
 
 ## Tecnologias
 
-As tecnologias utilizadas serão documentadas conforme o desenvolvimento do projeto.
+- PHP e Composer
+- PHPUnit
+- PostgreSQL com PDO
 
-## Status do projeto
+## Estado do projeto
 
-🚧 Em desenvolvimento.
+🚧 Em desenvolvimento. Os casos de uso e rotas são implementados gradualmente; consulte `docs/UserCases.md` e `docs/Routes.md` para distinguir o que está em desenvolvimento do que está planejado.
 
-## Objetivo
+## Objetivo de aprendizado
 
-Além de resolver um problema cotidiano, o projeto tem como objetivo praticar conceitos de desenvolvimento de software, organização de código, arquitetura em camadas e persistência de dados.
+O projeto também permite praticar desenvolvimento de software, arquitetura em camadas e persistência de dados.

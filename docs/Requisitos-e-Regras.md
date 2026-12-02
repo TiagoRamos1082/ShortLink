@@ -1,15 +1,20 @@
-# Requisitos Funcionais
+# Requisitos funcionais
 
-- **RF01:** O sistema deve permitir a criação de links curtos a partir de URLs originais.
-- **RF02:** O sistema deve permitir a visualização dos links curtos criados.
-- **RF03:** O sistema deve permitir a exclusão dos links curtos criados.
+- **RF01:** Criar links curtos a partir de URLs originais.
+- **RF02:** Consultar os detalhes de um link curto pelo código público.
+- **RF03:** Listar os links cadastrados.
+- **RF04:** Excluir um link curto pelo código público.
+- **RF05:** Permitir a edição da URL de destino de um link, preservando seu código público. A implementação está planejada.
+- **RF06:** Disponibilizar as operações por HTTP e redirecionar acessos ao link curto. A camada HTTP está planejada.
 
-# Requisitos Não Funcionais
+# Requisitos não funcionais
 
-- **RNF01:** O sistema deve possuir uma arquitetura organizada em camadas, facilitando a manutenção e a evolução do código.
-- **RNF02:** O sistema deve garantir a persistência dos links curtos criados em um banco de dados.
+- **RNF01:** Manter separação em camadas para facilitar manutenção e evolução.
+- **RNF02:** Persistir links curtos em PostgreSQL.
+- **RNF03:** Cobrir os casos de uso e o acesso a dados com testes PHPUnit.
 
-# Regras de Negócio
+# Regras de negócio
 
-- **RN01:** Não será permitido editar um link curto após sua criação.
-- **RN02:** Futuramente, cada pessoa poderá criar, no máximo, 5 links curtos.
+- **RN01:** O código curto é criado junto com o registro e permanece estável quando a URL de destino é editada.
+- **RN02:** Futuramente, cada usuário poderá criar no máximo cinco links curtos.
+- **RN03:** O código curto deve ser único; a tabela possui uma restrição de unicidade e o banco gera o valor por `gerar_codigo_unico()`.
