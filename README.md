@@ -12,12 +12,12 @@ Em desenvolvimento:
 
 - Criar um link curto a partir de uma URL.
 - Consultar um link pelo código curto.
+- Listar links cadastrados.
 - Atualizar a URL de destino pelo código curto, preservando esse código.
 - Excluir um link pelo código curto.
 
 Planejadas:
 
-- Listar links cadastrados.
 - Disponibilizar os casos de uso por rotas HTTP e redirecionar acessos ao link curto.
 - Cadastrar usuários e futuramente limitar a criação a cinco links por usuário.
 
