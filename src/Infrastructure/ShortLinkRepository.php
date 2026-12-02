@@ -105,6 +105,29 @@ class ShortLinkRepository
 
         return $shortlink;
     }
+
+    /** @return ShortLink[] */
+    public function listAll(): array
+    {
+        $sql = '
+            SELECT id, code, url
+            FROM short_links
+            ORDER BY id ASC
+        ';
+
+        $stmt = $this->connection->query($sql);
+        $rows = $stmt->fetchAll();
+
+        $shortLinks = [];
+        foreach ($rows as $row) {
+            $shortLink = new ShortLink($row['url']);
+            $shortLink->assignId((int) $row['id']);
+            $shortLink->assignCode(trim($row['code']));
+            $shortLinks[] = $shortLink;
+        }
+
+        return $shortLinks;
+    }
     
 }
 

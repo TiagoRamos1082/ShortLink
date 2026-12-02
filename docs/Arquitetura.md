@@ -13,6 +13,7 @@ src/
 │       ├── CreateShortLink.php
 │       ├── GetByCodeShortLink.php
 │       ├── DeleteShortLinkByCode.php
+│       ├── ListShortLink.php
 │       └── UpdateShortLinkByCode.php
 ├── Infrastructure/
 │   ├── Database/
@@ -30,4 +31,4 @@ src/
 - `Infrastructure`: conexão PostgreSQL e implementação do repository.
 - `Http`: controllers e rotas; esta camada ainda será implementada.
 
-Listagem ainda está planejada. A atualização da URL está implementada no repository e no caso de uso; a rota HTTP correspondente ainda está planejada.
+A listagem está implementada no repository e no caso de uso; o endpoint HTTP correspondente ainda está planejado. A atualização da URL também está implementada no repository e no caso de uso, mas sua rota HTTP continua planejada.

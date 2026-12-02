@@ -33,6 +33,8 @@ Ainda é necessário decidir se esta rota retornará JSON ou redirecionará o na
 
 ## `GET /view/` — listar links
 
+O caso de uso `ListShortLink` já retorna os links em ordem crescente de `id`; a rota HTTP continua planejada.
+
 **Resposta planejada:** `200 OK`, com uma lista de links ou `[]` quando não houver registros.
 
 ## `DELETE /{code}` — excluir link

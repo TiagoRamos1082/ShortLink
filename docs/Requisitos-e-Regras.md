@@ -2,7 +2,7 @@
 
 - **RF01:** Criar links curtos a partir de URLs originais.
 - **RF02:** Consultar os detalhes de um link curto pelo código público.
-- **RF03:** Listar os links cadastrados.
+- **RF03:** Listar os links cadastrados. O repository e o caso de uso estão implementados; o endpoint HTTP está planejado.
 - **RF04:** Excluir um link curto pelo código público.
 - **RF05:** Permitir a edição da URL de destino de um link, preservando seu código público. O repository e o caso de uso estão implementados; a rota HTTP está planejada.
 - **RF06:** Disponibilizar as operações por HTTP e redirecionar acessos ao link curto. A camada HTTP está planejada.

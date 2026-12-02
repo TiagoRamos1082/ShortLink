@@ -13,6 +13,9 @@ interface IShortLinkRepository
     public function put(ShortLink $shortlink): ?ShortLink;
 
     public function getByCode(string $code): ?ShortLink;
+
+    /** @return ShortLink[] */
+    public function listAll(): array;
 }
 
 ?>
