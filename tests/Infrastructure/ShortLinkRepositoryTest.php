@@ -118,4 +118,54 @@ class ShortLinkRepositoryTest extends TestCase
 
         $this->assertNull($repository->getByCode('missing1'));
     }
+
+    public function testShouldUpdateShortLinkUrlByCodeAndKeepTheCode(): void
+    {
+        $pdo = $this->createMock(PDO::class);
+        $statement = $this->createMock(PDOStatement::class);
+        $shortLink = new ShortLink('https://new.example.com');
+        $shortLink->assignCode('abc12345');
+
+        $pdo->expects($this->once())->method('prepare')->willReturn($statement);
+        $statement->expects($this->once())
+            ->method('execute')
+            ->with([
+                ':url' => 'https://new.example.com',
+                ':code' => 'abc12345',
+            ]);
+        $statement->expects($this->once())->method('fetch')->willReturn([
+            'id' => '1',
+            'code' => 'abc12345',
+            'url' => 'https://new.example.com',
+        ]);
+
+        $repository = new ShortLinkRepository($pdo);
+        $result = $repository->put($shortLink);
+
+        $this->assertInstanceOf(ShortLink::class, $result);
+        $this->assertSame(1, $result->getId());
+        $this->assertSame('abc12345', $result->getCode());
+        $this->assertSame('https://new.example.com', $result->getLink());
+    }
+
+    public function testShouldReturnNullWhenUpdatingUnknownCode(): void
+    {
+        $pdo = $this->createMock(PDO::class);
+        $statement = $this->createMock(PDOStatement::class);
+        $shortLink = new ShortLink('https://new.example.com');
+        $shortLink->assignCode('missing1');
+
+        $pdo->expects($this->once())->method('prepare')->willReturn($statement);
+        $statement->expects($this->once())
+            ->method('execute')
+            ->with([
+                ':url' => 'https://new.example.com',
+                ':code' => 'missing1',
+            ]);
+        $statement->expects($this->once())->method('fetch')->willReturn(false);
+
+        $repository = new ShortLinkRepository($pdo);
+
+        $this->assertNull($repository->put($shortLink));
+    }
 }

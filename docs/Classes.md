@@ -17,6 +17,6 @@ Arquivo: `src/Domain/ShortLink.php`.
 - `assignId(int $id): void`
 - `assignCode(string $code): void`
 
-`assignId` e `assignCode` só atribuem os valores uma vez. A entidade não possui setter para a URL atualmente; a edição da URL de destino está planejada e depende do caso de uso de atualização.
+`assignId` e `assignCode` só atribuem os valores uma vez. A atualização da URL é coordenada pelo caso de uso e pelo repository, mantendo o código curto existente.
 
 No banco, a propriedade `link` é armazenada na coluna `url` da tabela `short_links`.

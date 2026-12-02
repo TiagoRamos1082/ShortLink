@@ -12,7 +12,8 @@ src/
 │   └── UserCases/
 │       ├── CreateShortLink.php
 │       ├── GetByCodeShortLink.php
-│       └── DeleteShortLinkByCode.php
+│       ├── DeleteShortLinkByCode.php
+│       └── UpdateShortLinkByCode.php
 ├── Infrastructure/
 │   ├── Database/
 │   │   └── Connection.php
@@ -29,4 +30,4 @@ src/
 - `Infrastructure`: conexão PostgreSQL e implementação do repository.
 - `Http`: controllers e rotas; esta camada ainda será implementada.
 
-Listagem e edição aparecem no plano funcional, mas seus casos de uso e operações de persistência ainda não estão concluídos.
+Listagem ainda está planejada. A atualização da URL está implementada no repository e no caso de uso; a rota HTTP correspondente ainda está planejada.
