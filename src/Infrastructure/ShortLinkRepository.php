@@ -52,7 +52,36 @@ class ShortLinkRepository
     }
 
     public function put(ShortLink $shortlink): ?ShortLink
-    {}
+    {
+        $code = $shortlink->getCode();
+        if ($code === null) {
+            return null;
+        }
+
+        $sql = '
+            UPDATE short_links
+            SET url = :url
+            WHERE code = :code
+            RETURNING id, code, url
+        ';
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->execute([
+            ':url' => $shortlink->getLink(),
+            ':code' => $code,
+        ]);
+
+        $updated = $stmt->fetch();
+        if (!$updated) {
+            return null;
+        }
+
+        $updatedShortLink = new ShortLink($updated['url']);
+        $updatedShortLink->assignId((int) $updated['id']);
+        $updatedShortLink->assignCode(trim($updated['code']));
+
+        return $updatedShortLink;
+    }
 
     public function getByCode(string $code): ?ShortLink
     {
