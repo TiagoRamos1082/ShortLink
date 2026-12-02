@@ -1,30 +1,14 @@
-# Routes
+# Rotas HTTP
 
-## 1\. GET `/{id}`
+As rotas abaixo descrevem o contrato planejado. A camada `Http` ainda não está implementada.
 
-Obtém a URL original a partir do identificador do link, convertido de Base62 para o ID interno.
+## `GET /{code}` — consultar destino
 
-### Request
+Consulta a URL original pelo código curto.
 
-```http
-GET /{id}
-```
+**Exemplo:** `GET /a8Kx2p`
 
-**Parâmetro de rota:**
-
-|Parâmetro|Tipo|Descrição|
-|-|-|-|
-|`id`|`string`|Identificador público codificado em Base62|
-
-**Exemplo:**
-
-```http
-GET /a8Kx2p
-```
-
-### Response
-
-**Status:** `200 OK`
+**Resposta planejada:** `200 OK`
 
 ```json
 {
@@ -32,27 +16,13 @@ GET /a8Kx2p
 }
 ```
 
-\---
+Ainda é necessário decidir se esta rota retornará JSON ou redirecionará o navegador para a URL original.
 
-## 2\. GET `/view/{id}`
+## `GET /view/{code}` — consultar detalhes
 
-Obtém os detalhes de um link encurtado a partir do seu identificador público.
+**Exemplo:** `GET /view/a8Kx2p`
 
-### Request
-
-```http
-GET /view/{id}
-```
-
-**Exemplo:**
-
-```http
-GET /view/a8Kx2p
-```
-
-### Response
-
-**Status:** `200 OK`
+**Resposta planejada:** `200 OK`
 
 ```json
 {
@@ -61,90 +31,34 @@ GET /view/a8Kx2p
 }
 ```
 
-\---
+## `GET /view/` — listar links
 
-## 3\. GET `/view/`
+**Resposta planejada:** `200 OK`, com uma lista de links ou `[]` quando não houver registros.
 
-Lista todos os links cadastrados.
+## `DELETE /{code}` — excluir link
 
-### Request
+Exclui o registro pelo código curto.
 
-```http
-GET /view/
-```
+**Resposta planejada:** `204 No Content`.
 
-Não requer parâmetros.
+O caso de uso atual retorna `void`, então não distingue código encontrado de código inexistente. Definir se uma exclusão inexistente também responde `204` ou se o contrato deve passar a informar o resultado antes de implementar a rota.
 
-### Response
+## `PUT /{code}` — editar URL de destino
 
-**Status:** `200 OK`
+Rota planejada para alterar a URL original mantendo o mesmo código curto. O formato final da resposta ainda precisa ser definido antes da implementação.
+
+**Corpo proposto:**
 
 ```json
-\[
-  {
-    "linkcurto": "https://seulink.com/a8Kx2p",
-    "url": "https://novolink.com"
-  },
-  {
-    "linkcurto": "https://seulink.com/b7Lm3q",
-    "url": "https://outrolink.com"
-  }
-]
+{
+  "url": "https://novo-destino.com"
+}
 ```
 
-\---
+## Identificação dos links
 
-## 4\. DELETE `/{id}`
-
-Exclui um link a partir do seu identificador público.
-
-### Request
-
-```http
-DELETE /{id}
-```
-
-**Exemplo:**
-
-```http
-DELETE /a8Kx2p
-```
-
-### Response
-
-**Status:** `204 No Content`
-
-Não retorna conteúdo no corpo da resposta.
-
-\---
-
-## Resumo dos Endpoints
-
-|Método|Endpoint|Status de sucesso|Descrição|
-|-|-|-|-|
-|`GET`|`/{id}`|`200 OK`|Obtém a URL original|
-|`GET`|`/view/{id}`|`200 OK`|Consulta os detalhes de um link|
-|`GET`|`/view/`|`200 OK`|Lista os links cadastrados|
-|`DELETE`|`/{id}`|`204 No Content`|Exclui um link|
-
-\---
-
-## Regras de identificação
-
-* O banco de dados utiliza `BIGINT` como identificador interno.
-* O identificador público é gerado pela conversão do ID para Base62.
-* O código Base62 é utilizado nas URLs públicas.
-* A conversão deve ser determinística, garantindo que o mesmo ID sempre gere o mesmo código.
-* Para consultar ou excluir um link, a aplicação converte o código Base62 para o ID interno correspondente.
-
-### Exemplo de conversão
-
-```text
-ID interno (BIGINT): 231451
-Código público:      a8Kx2p
-URL curta:           https://seulink.com/a8Kx2p
-URL original:        https://novolink.com
-```
-
-*Os valores de código e URL acima são ilustrativos.*
-
+- A chave interna da tabela é `id`, do tipo PostgreSQL `BIGINT` identity.
+- O código público é armazenado em `short_links.code`, do tipo `CHAR(8)`.
+- O banco gera o código pelo padrão `gerar_codigo_unico()` e aplica uma restrição `UNIQUE`.
+- Consulta e exclusão usam o código diretamente; não há conversão documentada de Base62 para o ID interno.
+- A definição da função `gerar_codigo_unico()` é a fonte para documentar alfabeto, tamanho efetivo e método de geração.
