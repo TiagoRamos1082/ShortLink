@@ -80,4 +80,42 @@ class ShortLinkRepositoryTest extends TestCase
 
         $this->assertTrue(true);
     }
+
+    public function testShouldGetShortLinkByCode(): void
+    {
+        $pdo = $this->createMock(PDO::class);
+        $statement = $this->createMock(PDOStatement::class);
+        $pdo->expects($this->once())->method('prepare')->willReturn($statement);
+        $statement->expects($this->once())
+            ->method('execute')
+            ->with([':code' => 'abc12345']);
+        $statement->expects($this->once())->method('fetch')->willReturn([
+            'id' => '1',
+            'code' => 'abc12345',
+            'url' => 'https://google.com',
+        ]);
+
+        $repository = new ShortLinkRepository($pdo);
+        $result = $repository->getByCode('abc12345');
+
+        $this->assertInstanceOf(ShortLink::class, $result);
+        $this->assertSame(1, $result->getId());
+        $this->assertSame('abc12345', $result->getCode());
+        $this->assertSame('https://google.com', $result->getLink());
+    }
+
+    public function testShouldReturnNullWhenCodeDoesNotExist(): void
+    {
+        $pdo = $this->createMock(PDO::class);
+        $statement = $this->createMock(PDOStatement::class);
+        $pdo->expects($this->once())->method('prepare')->willReturn($statement);
+        $statement->expects($this->once())
+            ->method('execute')
+            ->with([':code' => 'missing1']);
+        $statement->expects($this->once())->method('fetch')->willReturn(false);
+
+        $repository = new ShortLinkRepository($pdo);
+
+        $this->assertNull($repository->getByCode('missing1'));
+    }
 }

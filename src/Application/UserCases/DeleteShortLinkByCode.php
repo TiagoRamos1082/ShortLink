@@ -13,7 +13,7 @@ class DeleteShortLinkByCode
         $this->repository = $repository;
     }
 
-    public function exectute(string $code): void 
+    public function execute(string $code): void
     {
         $this->repository->deleteByCode($code);
 

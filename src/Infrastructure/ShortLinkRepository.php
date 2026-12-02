@@ -55,7 +55,27 @@ class ShortLinkRepository
     {}
 
     public function getByCode(string $code): ?ShortLink
-    {}
+    {
+        $sql = '
+            SELECT id, code, url
+            FROM short_links
+            WHERE code = :code
+        ';
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->execute([':code' => $code]);
+
+        $shortlinkFound = $stmt->fetch();
+        if (!$shortlinkFound) {
+            return null;
+        }
+
+        $shortlink = new ShortLink($shortlinkFound['url']);
+        $shortlink->assignId((int) $shortlinkFound['id']);
+        $shortlink->assignCode(trim($shortlinkFound['code']));
+
+        return $shortlink;
+    }
     
 }
 
