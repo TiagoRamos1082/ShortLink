@@ -5,7 +5,6 @@ namespace Tests\Http;
 use App\Application\Repositories\IShortLinkRepository;
 use App\Domain\ShortLink;
 use App\Http\Controllers\ShortLinkController;
-use App\Http\Factory\App as AppFactory;
 use App\Http\App;
 use App\Http\Routes\ShortLinkRoutes;
 use App\Application\UserCases\CreateShortLink;
