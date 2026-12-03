@@ -1,55 +1,71 @@
 # Rotas HTTP
 
-As rotas abaixo descrevem o contrato planejado. A camada `Http` ainda não está implementada.
+O contrato abaixo orienta a camada `Http`. A composição da aplicação e as rotas ainda serão implementadas.
 
-## `GET /{code}` — consultar destino
+## Formato dos dados
 
-Consulta a URL original pelo código curto.
-
-**Exemplo:** `GET /a8Kx2p`
-
-**Resposta planejada:** `200 OK`
+As requisições de criação e atualização enviam JSON:
 
 ```json
 {
-  "url": "https://novolink.com"
+  "url": "https://exemplo.com"
 }
 ```
 
-Ainda é necessário decidir se esta rota retornará JSON ou redirecionará o navegador para a URL original.
-
-## `GET /view/{code}` — consultar detalhes
-
-**Exemplo:** `GET /view/a8Kx2p`
-
-**Resposta planejada:** `200 OK`
+A resposta com os dados de um link usa `code` e `url`:
 
 ```json
 {
-  "linkcurto": "https://seulink.com/a8Kx2p",
-  "url": "https://novolink.com"
+  "code": "a8Kx2pQ1",
+  "url": "https://exemplo.com"
 }
 ```
 
-## `GET /view/` — listar links
+Respostas de erro usam JSON com uma mensagem:
 
-O caso de uso `ListShortLink` já retorna os links em ordem crescente de `id`; a rota HTTP continua planejada.
+```json
+{
+  "error": "Mensagem do erro"
+}
+```
 
-**Resposta planejada:** `200 OK`, com uma lista de links ou `[]` quando não houver registros.
+Corpos JSON malformados, ou sem uma URL não vazia e válida, respondem `400 Bad Request`.
 
-## `DELETE /{code}` — excluir link
+## POST `/` — criar link
 
-Exclui o registro pelo código curto.
+Cria um link curto.
 
-**Resposta planejada:** `204 No Content`.
+**Sucesso:** `201 Created`, com `code` e `url` no corpo JSON.
 
-O caso de uso atual retorna `void`, então não distingue código encontrado de código inexistente. Definir se uma exclusão inexistente também responde `204` ou se o contrato deve passar a informar o resultado antes de implementar a rota.
+## GET `/view` — listar links
 
-## `PUT /{code}` — editar URL de destino
+Retorna os links em ordem crescente de `id`.
 
-Rota planejada para alterar a URL original mantendo o mesmo código curto. O formato final da resposta ainda precisa ser definido antes da implementação.
+**Sucesso:** `200 OK`, com uma lista JSON. Quando não houver links, retorna `[]`.
 
-**Corpo proposto:**
+## GET `/view/{code}` — consultar detalhes
+
+Retorna o código e a URL original em JSON.
+
+**Exemplo:** `GET /view/a8Kx2pQ1`
+
+**Sucesso:** `200 OK`, com `code` e `url`. Se o código não existir, responde `404 Not Found`.
+
+## GET `/{code}` — redirecionar ao destino
+
+Redireciona o navegador para a URL original.
+
+**Exemplo:** `GET /a8Kx2pQ1`
+
+**Sucesso:** `302 Found`, com o cabeçalho `Location` apontando para a URL original. Se o código não existir, responde `404 Not Found`.
+
+## PUT `/{code}` — atualizar destino
+
+Atualiza a URL original sem alterar o código curto.
+
+**Exemplo:** `PUT /a8Kx2pQ1`
+
+**Corpo:**
 
 ```json
 {
@@ -57,10 +73,22 @@ Rota planejada para alterar a URL original mantendo o mesmo código curto. O for
 }
 ```
 
+**Sucesso:** `200 OK`, com `code` e a URL atualizada no corpo JSON. Se o código não existir, responde `404 Not Found`.
+
+## DELETE `/{code}` — excluir link
+
+Exclui o registro pelo código curto.
+
+**Sucesso:** `204 No Content`. Responde `204` mesmo quando o código não existe, pois o caso de uso atual não informa se algum registro foi removido.
+
+## Precedência das rotas
+
+As rotas fixas `/view` e `/view/{code}` devem ser verificadas antes de `/{code}`, para que `view` não seja interpretado como um código curto.
+
 ## Identificação dos links
 
 - A chave interna da tabela é `id`, do tipo PostgreSQL `BIGINT` identity.
 - O código público é armazenado em `short_links.code`, do tipo `CHAR(8)`.
 - O banco gera o código pelo padrão `gerar_codigo_unico()` e aplica uma restrição `UNIQUE`.
-- Consulta e exclusão usam o código diretamente; não há conversão documentada de Base62 para o ID interno.
+- Consulta, atualização e exclusão usam o código diretamente; não há conversão documentada de Base62 para o ID interno.
 - A definição da função `gerar_codigo_unico()` é a fonte para documentar alfabeto, tamanho efetivo e método de geração.
