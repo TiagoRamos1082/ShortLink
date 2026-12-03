@@ -18,7 +18,7 @@ Em desenvolvimento:
 
 Planejadas:
 
-- Disponibilizar os casos de uso por rotas HTTP e redirecionar acessos ao link curto.
+- Expor os casos de uso por rotas HTTP e redirecionar acessos ao link curto (em implementação nesta etapa).
 - Cadastrar usuários e futuramente limitar a criação a cinco links por usuário.
 
 ## Arquitetura
