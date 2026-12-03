@@ -1,6 +1,6 @@
 # Rotas HTTP
 
-O contrato abaixo orienta a camada `Http`. A composição da aplicação e as rotas ainda serão implementadas.
+A camada `Http` implementa o contrato abaixo com rotas agrupadas por recurso.
 
 ## Formato dos dados
 
@@ -29,7 +29,7 @@ Respostas de erro usam JSON com uma mensagem:
 }
 ```
 
-Corpos JSON malformados, ou sem uma URL não vazia e válida, respondem `400 Bad Request`.
+Corpos JSON malformados, ou sem uma URL HTTP/HTTPS válida e não vazia, respondem `400 Bad Request`.
 
 ## POST `/` — criar link
 
