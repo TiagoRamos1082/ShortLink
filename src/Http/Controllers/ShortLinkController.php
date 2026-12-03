@@ -32,7 +32,7 @@ final class ShortLinkController
         return $this->json($this->serialize($shortLink), 201);
     }
 
-    public function list(): array
+    public function index(): array
     {
         $links = array_map(
             fn (ShortLink $shortLink): array => $this->serialize($shortLink),
