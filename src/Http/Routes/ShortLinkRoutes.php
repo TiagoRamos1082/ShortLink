@@ -32,7 +32,7 @@ final class ShortLinkRoutes
     {
         // Fixed /view routes must be checked before the generic /{code} route.
         if ($path === '/view') {
-            return $this->route([$this->controller, 'list']);
+            return $this->route([$this->controller, 'index']);
         }
 
         if (preg_match('#^/view/([^/]+)$#', $path, $matches) === 1) {
