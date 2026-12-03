@@ -20,8 +20,16 @@ src/
 │   │   └── Connection.php
 │   └── ShortLinkRepository.php
 └── Http/
+    ├── App.php
+    ├── Factory/
+    │   └── App.php
     ├── Controllers/
+    │   └── ShortLinkController.php
     └── Routes/
+        └── ShortLinkRoutes.php
+
+public/
+└── index.php
 ```
 
 ## Responsabilidades
@@ -29,6 +37,10 @@ src/
 - `Domain`: entidade e regras próprias do link curto.
 - `Application`: casos de uso e contrato do repository, sem SQL ou PDO.
 - `Infrastructure`: conexão PostgreSQL e implementação do repository.
-- `Http`: despacho das requisições, composição das dependências, rotas organizadas por recurso e controllers que chamam os casos de uso.
+- `Http/App.php`: despacho da requisição para a rota correspondente.
+- `Http/Factory/App.php`: composição da conexão, repository, casos de uso, controller e rotas.
+- `Http/Routes`: rotas organizadas por recurso; `ShortLinkRoutes` agrupa os caminhos por método HTTP.
+- `Http/Controllers`: controllers que validam dados de entrada e chamam os casos de uso.
+- `public/index.php`: ponto de entrada HTTP.
 
-A listagem, a criação, a consulta, a atualização e a exclusão estão disponíveis pelos endpoints documentados em `Routes.md`.
+A criação, consulta, listagem, atualização e exclusão estão disponíveis pelos endpoints documentados em `Routes.md`.
