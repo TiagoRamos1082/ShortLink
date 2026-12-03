@@ -2,6 +2,8 @@
 
 namespace App\Http;
 
+use App\Http\Routes\ShortLinkRoutes;
+
 final class App
 {
     public function __construct(private ShortLinkRoutes $routes)
