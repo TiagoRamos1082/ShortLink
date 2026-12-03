@@ -29,6 +29,6 @@ src/
 - `Domain`: entidade e regras próprias do link curto.
 - `Application`: casos de uso e contrato do repository, sem SQL ou PDO.
 - `Infrastructure`: conexão PostgreSQL e implementação do repository.
-- `Http`: controllers e rotas; esta camada ainda será implementada.
+- `Http`: despacho das requisições, composição das dependências, rotas organizadas por recurso e controllers que chamam os casos de uso.
 
-A listagem está implementada no repository e no caso de uso; o endpoint HTTP correspondente ainda está planejado. A atualização da URL também está implementada no repository e no caso de uso, mas sua rota HTTP continua planejada.
+A listagem, a criação, a consulta, a atualização e a exclusão estão disponíveis pelos endpoints documentados em `Routes.md`.
