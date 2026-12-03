@@ -16,11 +16,13 @@ Em desenvolvimento:
 - Atualizar a URL de destino pelo código curto, preservando esse código.
 - Excluir um link pelo código curto.
 
+Implementadas nesta branch:
+
+- Disponibilizar os casos de uso por rotas HTTP e redirecionar acessos ao link curto.
+
 Planejadas:
 
-- Expor os casos de uso por rotas HTTP e redirecionar acessos ao link curto (em implementação nesta etapa).
 - Cadastrar usuários e futuramente limitar a criação a cinco links por usuário.
-
 ## Arquitetura
 
 O código é separado em `Domain`, `Application`, `Infrastructure` e `Http`. Veja [docs/Arquitetura.md](docs/Arquitetura.md) para os diretórios e responsabilidades. As regras e contratos estão descritos em `docs/`.
