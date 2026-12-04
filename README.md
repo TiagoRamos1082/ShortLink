@@ -28,6 +28,7 @@ O código é separado em `Domain`, `Application`, `Infrastructure` e `Http`. Vej
 ## Tecnologias
 
 - PHP e Composer
+- Slim Framework 4 e Slim PSR-7 para a camada HTTP
 - PHPUnit
 - PostgreSQL com PDO
 
