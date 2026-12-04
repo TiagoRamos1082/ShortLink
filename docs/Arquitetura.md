@@ -20,6 +20,7 @@ src/
 │   │   └── Connection.php
 │   └── ShortLinkRepository.php
 └── Http/
+    ├── App.php
     ├── Factory/
     │   └── App.php
     ├── Controllers/
@@ -34,7 +35,8 @@ public/
 - `Domain`: entidade e regras próprias do link curto.
 - `Application`: casos de uso e contrato do repository, sem SQL ou PDO.
 - `Infrastructure`: conexão PostgreSQL e implementação do repository.
-- `Http/Factory/App.php`: cria a aplicação Slim e configura os middlewares de roteamento, leitura do corpo e tratamento de erros.
+- `Http/App.php`: cria a aplicação Slim e configura os middlewares de roteamento, leitura do corpo e tratamento de erros.
+- `Http/Factory/App.php`: ponto de composição das dependências dos controllers e das rotas.
 - `public/index.php`: ponto de entrada HTTP, que carrega o autoloader e inicia a aplicação.
 
 A listagem está implementada no repository e no caso de uso; o endpoint HTTP correspondente ainda está planejado. A atualização da URL também está implementada no repository e no caso de uso, mas sua rota HTTP continua planejada.
