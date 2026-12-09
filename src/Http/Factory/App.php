@@ -3,12 +3,17 @@
 namespace App\Http\Factory;
 
 use App\Http\App as HttpApp;
+use App\Http\Routes\ShortLink as ShortLinkRoutes;
+use PDO;
 use Slim\App as SlimApp;
 
 final class App
 {
-    public static function create(): SlimApp
+    public static function create(?PDO $connection = null): SlimApp
     {
-        return HttpApp::create();
+        $app = HttpApp::create();
+        ShortLinkRoutes::register($app, ShortLinkController::create($connection));
+
+        return $app;
     }
 }
