@@ -2,11 +2,12 @@
 
 namespace App\Infrastructure;
 
+use App\Application\Repositories\IShortLinkRepository;
 use App\Domain\ShortLink;
 use App\Infrastructure\Database\Connection;
 use PDO;   
 
-class ShortLinkRepository 
+class ShortLinkRepository implements IShortLinkRepository
 {
     private PDO $connection;
 
